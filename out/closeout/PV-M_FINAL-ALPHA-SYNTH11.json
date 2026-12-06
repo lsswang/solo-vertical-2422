@@ -1,0 +1,115 @@
+{
+  "format": "sim-audit-voucher/1",
+  "seal_format": "sim-audit-seal/hmac-sha256",
+  "seal_id": "closeout-referee",
+  "payload": {
+    "voucher_kind": "pending_close_voucher",
+    "voucher_id": "PV-M_FINAL-ALPHA-02",
+    "match_id": "M_FINAL",
+    "fixture_id": "F_FINAL",
+    "season_id": "S-FINAL-CLOSE",
+    "team": "alpha",
+    "instrument": "SIM-FIN",
+    "open_position": {
+      "qty": "1000",
+      "avg_cost": "10",
+      "booked_fees": "11.0000"
+    },
+    "booked_segments": [
+      "s1",
+      "s2"
+    ],
+    "missing_segments": [
+      {
+        "segment": "s3",
+        "reason": "指定行情片段缺失或无末价，无法结算"
+      }
+    ],
+    "open_position_sources": [
+      {
+        "team": "alpha",
+        "open_qty": "1000",
+        "avg_cost": "10",
+        "booked_fees": "11.0000",
+        "fill_count": 3,
+        "fill_sources": [
+          {
+            "seq": 1,
+            "segment": "s1",
+            "side": "BUY",
+            "qty": "1000",
+            "price": "10",
+            "source": "真实成交规格（费用表按费率逐笔算）"
+          },
+          {
+            "seq": 3,
+            "segment": "s2",
+            "side": "SELL",
+            "qty": "600",
+            "price": "10",
+            "source": "真实成交规格（费用表按费率逐笔算）"
+          },
+          {
+            "seq": 4,
+            "segment": "s2",
+            "side": "BUY",
+            "qty": "600",
+            "price": "10",
+            "source": "真实成交规格（费用表按费率逐笔算）"
+          }
+        ],
+        "is_open": true
+      }
+    ],
+    "segment_sources": [
+      {
+        "segment": "s1",
+        "state": "SETTLED",
+        "basis": "双方在该共同片段登记末价上独立结清，来源可回查",
+        "segment_end_price": "10",
+        "team_a_net_pnl": "-5.0000",
+        "team_b_net_pnl": "995.5000",
+        "segment_winner": "WIN_B"
+      },
+      {
+        "segment": "s2",
+        "state": "SETTLED",
+        "basis": "双方在该共同片段登记末价上独立结清，来源可回查",
+        "segment_end_price": "10",
+        "team_a_net_pnl": "-6.0000",
+        "team_b_net_pnl": "-3.6000",
+        "segment_winner": "WIN_B"
+      },
+      {
+        "segment": "s3",
+        "state": "PENDING_CORRECTION",
+        "basis": "指定行情片段缺失或无末价：待更正，不参与胜负也不得擅自估价平仓",
+        "missing_reason": "指定行情片段缺失或无末价，无法结算"
+      }
+    ],
+    "quote_review": [
+      {
+        "quote_id": "Q-ARCHIVED-9",
+        "kind": "archived_book",
+        "price": "9",
+        "eligible": true,
+        "usable_for_net": false,
+        "reason": "准用但未采纳：可查留档，不进净额"
+      },
+      {
+        "quote_id": "Q-SYNTH-11",
+        "kind": "independent_synthetic_book",
+        "price": "11",
+        "eligible": true,
+        "usable_for_net": true,
+        "reason": "被采纳为真实平仓价，进入净额"
+      }
+    ],
+    "closeout_deadline": "2026-12-06T18:00:00Z",
+    "basis": "真实成交与费用表显示关赛仍有未平仓；已完赛/待更正分段各留来源，凭件交清账岗独立结平。",
+    "voucher_hash": "476a9b27a7560eec29828a1300d8c7a0eff8679a5a351be0bd6de4493f7a067e"
+  },
+  "canonical_sha256": "d87eefb851abb244c6d935f71a509fe30e0a397dd7807308274b538c527a35f4",
+  "signature": "52904eb2126f788fbfed3e5e87b990761a3223df29014e0b054b0c628d76a9c4",
+  "issued_at": "2026-12-06T17:05:00Z"
+}

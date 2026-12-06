@@ -1,0 +1,44 @@
+{
+  "F_FINAL": {
+    "fixture_id": "F_FINAL",
+    "match_id": "M_FINAL",
+    "pair": [
+      "alpha",
+      "beta"
+    ],
+    "status": "MISSING_DOCUMENT",
+    "basis": "指定片段缺失，对赛不能产生结论；需另查真实成交确认未平仓",
+    "missing_segments": [
+      {
+        "segment": "s3",
+        "reason": "指定行情片段缺失或无末价，无法结算"
+      }
+    ]
+  },
+  "F_TIED": {
+    "fixture_id": "F_TIED",
+    "match_id": "M_TIED",
+    "pair": [
+      "gamma",
+      "delta"
+    ],
+    "status": "SETTLED_TIE",
+    "basis": "全部指定共同片段均已结算且胜段数相同；关赛无未平仓，不再平仓",
+    "segment_tally": {
+      "wins_a": 0,
+      "wins_b": 0,
+      "tie_segments": 3,
+      "compared_segments": 3
+    }
+  },
+  "F_IDLE": {
+    "fixture_id": "F_IDLE",
+    "match_id": "M_IDLE",
+    "pair": [
+      "idle",
+      "alpha"
+    ],
+    "status": "PENDING",
+    "basis": "注册簿有此场但未收到任何成交：未开赛，无仓位可平、无凭件可发"
+  }
+}

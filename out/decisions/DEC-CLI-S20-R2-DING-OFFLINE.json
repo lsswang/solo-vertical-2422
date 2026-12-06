@@ -8,7 +8,7 @@
     "request_id": "REQ-CLI-TERMS-S20-T2-DING-K2",
     "season_id": "S20-SEASON",
     "route": "full_certificate_offline",
-    "decided_at": "2026-12-02T09:30:51Z",
+    "decided_at": "2026-12-06T17:38:58Z",
     "terms_ref": {
       "terms_id": "TERMS-S20-T2-DING-K2",
       "version": 2,
@@ -82,7 +82,7 @@
       }
     }
   },
-  "canonical_sha256": "09756d56b39f718b4dc35dcb4a9d8b2a2d646846dbedc12e46cba1c26db4e31b",
-  "signature": "44ed631bcc6d61c47f364343872120512338853aeef3ee77297a0f7fa98fe4e8",
-  "issued_at": "2026-12-02T09:30:51Z"
+  "canonical_sha256": "0ffd1c661bdc199ec736ed27e5fac0eac6aae8da54b80eaf53936dea25182664",
+  "signature": "aeac6eea7de6aebc5e9559fc16d8d20367651667943354c122861f38259f02f5",
+  "issued_at": "2026-12-06T17:38:58Z"
 }

@@ -1,0 +1,26 @@
+[
+  {
+    "segment": "s1",
+    "state": "SETTLED",
+    "basis": "双方在该共同片段登记末价上独立结清，来源可回查",
+    "segment_end_price": "10",
+    "team_a_net_pnl": "-5.0000",
+    "team_b_net_pnl": "995.5000",
+    "segment_winner": "WIN_B"
+  },
+  {
+    "segment": "s2",
+    "state": "SETTLED",
+    "basis": "双方在该共同片段登记末价上独立结清，来源可回查",
+    "segment_end_price": "10",
+    "team_a_net_pnl": "-6.0000",
+    "team_b_net_pnl": "-3.6000",
+    "segment_winner": "WIN_B"
+  },
+  {
+    "segment": "s3",
+    "state": "PENDING_CORRECTION",
+    "basis": "指定行情片段缺失或无末价：待更正，不参与胜负也不得擅自估价平仓",
+    "missing_reason": "指定行情片段缺失或无末价，无法结算"
+  }
+]

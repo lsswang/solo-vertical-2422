@@ -19,7 +19,10 @@
 # 1) 跑完整排练：生成 out/ 下全部凭单、回执、决定、对账与总报告（约 20 秒）
 python3 -m sim_audit.demo
 
-# 2) 单元/契约测试（19 个用例，含 DP 与暴力枚举对拍）
+# 1b) 闭幕缺段清账排练：三分类 → 未平凭件 → 独立结平 → 防重复记账（out/closeout/）
+python3 -m sim_audit.closeout.demo
+
+# 2) 单元/契约测试（36 个用例：原 19 个 + 缺段清账 17 个，含 DP 与暴力枚举对拍）
 python3 -m unittest discover -s tests -v
 
 # 3) 独立核验一份评比证（重算签封 + 重放每场结算 + 重建约束 + 查环）
@@ -33,6 +36,10 @@ python3 -m sim_audit.cli decide \
 
 # 5) 核验已签决定
 python3 -m sim_audit.cli verify-decision out/decisions/DEC-S3-v1-T1-APPROVE.json
+
+# 6) 全新进程离线核验闭幕待平凭件与结平台账
+python3 -m sim_audit.closeout.cli verify-voucher out/closeout/PV-M_FINAL-ALPHA-ARCHIVED9.json
+python3 -m sim_audit.closeout.cli verify-receipt  out/closeout/closeout_report.json
 ```
 
 首次运行 demo 会在 `keys/` 生成赛事台印章 `desk.key` 与任命委员会印章 `committee.key`（HMAC-SHA256 签封密钥；仅为排练用途）。`out/reports/AUDIT_REPORT.md` 是带全部数字与 37 项自检的总报告。
@@ -51,8 +58,10 @@ python3 -m sim_audit.cli verify-decision out/decisions/DEC-S3-v1-T1-APPROVE.json
 | `sim_audit/scenarios.py` | 全部剧本的确定性纸面成交与行情片段（数字均由引擎算出） |
 | `sim_audit/demo.py` | 端到端排练与产物/报告生成，内含 37 项断言与 CLI 全新进程旁证 |
 | `sim_audit/cli.py` | `verify` / `decide` / `verify-decision` 离线命令 |
+| `sim_audit/closeout/` | 闭幕缺段清账子系统：裁判台（`referee.py`）、清账岗（`desk.py`）、合成账户/报价准用/凭件（`clearing.py`）、闭幕夹具（`scenarios.py`）、离线核验（`cli.py`）与端到端排练（`demo.py`） |
 | `tests/test_audit.py` | 契约测试：结算、DP 对拍、三队更正链、S20 两路对账、S4 回执与环、签封篡改 |
-| `out/` | 排练产物：`certificates/ terms/ decisions/ receipts/ reports/` |
+| `tests/test_closeout.py` | 缺段清账契约：三分类、报价准用、独立结平、防重复记账、截止测试台、`end_price=None` 向后兼容 |
+| `out/` | 排练产物：`certificates/ terms/ decisions/ receipts/ reports/ closeout/` |
 
 ## 核心规则的形式化
 
@@ -95,6 +104,18 @@ DP 以 `f[mask]` 表示已放置集合 mask 时的最小剩余加权代价：把
 ## 设计边界
 
 - 金额全程 `Decimal`（上下文精度 40），比较精确；费率为每笔名义额 5bp 的剧本参数，可在 `scenarios.py` 替换。
-- 段结算采用「每个共同片段以该片段登记末价独立结清」的可审计口径；整场损益的关赛平仓严格只用比赛事先约定的 `end_price`（剧本中取最后一段末价，两者可在规格中分别设置并由测试锁定行为）。
+- 段结算采用「每个共同片段以该片段登记末价独立结清」的可审计口径；整场损益的关赛平仓严格只用比赛事先约定的 `end_price`（剧本中取最后一段末价，两者可在规格中分别设置并由测试锁定行为）。**当 `end_price` 缺失（末段封存盘口丢失）时，引擎不再擅自估价结清，残余仓位原样保留、`terminal_price/terminal_close_event` 为 `null`，对局经缺卷口径判 `MISSING_DOCUMENT`，改由清账流程按可回查证据结平。**
 - 签封使用 HMAC-SHA256（对称印章，密钥文件随排练工作区提供）；信封格式与验签入口与算法解耦，替换为 Ed25519 等非对称签名不需要改动审计逻辑。
 - 求解器精确处理 N≤约 20 的名册；更大名册可改用同一 `g` 的约束传播/分支定界，凭证与决定格式不变。
+
+## 闭幕缺段清账（`sim_audit/closeout/`）
+
+回应「末段交易记录缺了一页，两队已经结束的模拟赛怎样结清各自账本」。两个角色只信自己能回查的证据：
+
+- **裁判台 `RefereeDesk`** 先把每场对赛分成三类：确实打平（`SETTLED_TIE`，三段皆平、关赛零仓位，只出同分回执，**拒绝再发平仓凭件**）、对局缺段（`MISSING_DOCUMENT`，s3 缺可回查平仓）、未开赛（`PENDING`，注册簿有、成交无，无仓位无凭件；另有在册却从未登记对赛的队伍出未上场通知）。对缺段场，裁判台逐笔回查真实成交与费用表，指出关赛仍开着的是哪笔仓（争议模拟仓 alpha：买入价 10、1000 多头、旧两段已记费 11），给已完赛分段 s1/s2 与待更正分段 s3 各留来源，再把签封的**待平凭件**交清账岗。
+- **清账岗 `ClearingDesk`** 独立掌管合成账户（从真实成交规格重建仓位/均价/已记费，与凭件逐项核对，不符即 `VoucherRejectedError`）、准用报价表与最后的截止测试台，只消费待平凭件并实际结平到账，按原局查费用、损益并登记用过的成交号。
+- **两条准用报价**：封存盘口 9（教学双方同意，可恢复原末段）与独立合成盘 11（仅允许等量试结）。每条报价都做准用性核对（可成交、与未平量等量），但**只有被采纳的一条 `usable_for_net=true` 进净额**，未采纳的可查留痕、平行试结演算（989）但不进真账。
+- **落真账的选择**：采纳封存盘口 9，争议仓手续费后净损益 **−1011**（=(9−10)×1000−11），补平零新费（旧两段的费不再重收），成交号 `FILL-CLOSE-M_FINAL-alpha-Q-ARCHIVED-9`。
+- **防止钱数记两遍**：同一凭件哈希二次提交被拒；同一 (对局, 队伍) 的合成仓结平后，换一张新凭件（哪怕是另一条报价的做法）也被 `DoubleCloseError` 拒绝；成交号全局唯一，台账只保留一条结平记录。
+- **关闭条件**（`out/closeout/close_conditions.json`，八项全成就才可关账）：凭件签封与哈希完好；独立重建仓位/均价/已记费相符；采纳报价准用且等量；平仓早于统一截止 `2026-12-06T18:00:00Z`（逾期由测试台 `DeadlineMissedError` 拒绝）；结平后仓位为 0；补平零新费；成交号唯一；未采纳报价不进净额。
+- 裁判台与清账岗各持独立 HMAC 印章（`keys/closeout_referee.key`、`keys/closeout_clearing.key`）；`python3 -m sim_audit.closeout.cli` 可在全新进程只凭文件与密钥离线核验凭件与台账。`tests/test_closeout.py` 含 17 个契约用例（含篡改/错章/费用表不符/超截止/二次平仓等拒绝路径）。

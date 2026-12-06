@@ -1,0 +1,18 @@
+{
+  "format": "sim-audit-voucher/1",
+  "seal_format": "sim-audit-seal/hmac-sha256",
+  "seal_id": "closeout-referee",
+  "payload": {
+    "receipt_id": "RCP-UNPLAYED-S-FINAL-CLOSE",
+    "receipt_kind": "unplayed_team_notice",
+    "title": "未上场队受理回执（在册但本期无已登记对赛）",
+    "season_id": "S-FINAL-CLOSE",
+    "team_ids": [
+      "ghost"
+    ],
+    "basis": "队伍在赛季名册内但没有任何已登记且结算的对赛；不凭空产生先后约束，排名求解时作为可自由插入的完整名次成员处理。"
+  },
+  "canonical_sha256": "87b5486c5935bbfb8a835a9e496595c12b64c142f3244e5df3782f56aef89b2d",
+  "signature": "796bf704cabe65e228bbda599e775cbcc5acad99004017d58e751422efa12074",
+  "issued_at": "2026-12-06T18:00:00Z"
+}

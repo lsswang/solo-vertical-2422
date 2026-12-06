@@ -1,0 +1,39 @@
+{
+  "account_id": "ACC-M_FINAL-alpha",
+  "team": "alpha",
+  "instrument": "SIM-FIN",
+  "open_qty": "0",
+  "avg_cost": "0",
+  "booked_fees": "11.0000",
+  "closed": true,
+  "closes": [
+    {
+      "receipt_kind": "close_receipt",
+      "account_id": "ACC-M_FINAL-alpha",
+      "team": "alpha",
+      "instrument": "SIM-FIN",
+      "fill_id": "FILL-CLOSE-M_FINAL-alpha-Q-ARCHIVED-9",
+      "source_quote_id": "Q-ARCHIVED-9",
+      "close_label": "final_segment_close:archived_book",
+      "evidence": "最后一场能核对的旧模拟品价格；封存盘口经教学双方同意可恢复原末段",
+      "side": "SELL",
+      "qty": "1000",
+      "price": "9",
+      "fee": "0",
+      "realized_on_close": "-1000",
+      "open_qty_before_close": "1000",
+      "open_avg_cost": "10",
+      "final_qty": "0",
+      "booked_fees_unchanged": "11.0000"
+    }
+  ],
+  "final_pnl": {
+    "account_id": "ACC-M_FINAL-alpha",
+    "team": "alpha",
+    "realized_trading_pnl": "-1000",
+    "total_fees": "11.0000",
+    "net_pnl_after_fees": "-1011.0000",
+    "net_return_on_capital": "-0.001011",
+    "final_qty": "0"
+  }
+}

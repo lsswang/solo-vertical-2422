@@ -1,0 +1,46 @@
+{
+  "account_id": "ACC-M_FINAL-alpha",
+  "conditions": [
+    {
+      "id": "C1",
+      "condition": "待平凭件签封完好且内容哈希一致",
+      "met": true
+    },
+    {
+      "id": "C2",
+      "condition": "清账岗独立重建的仓位/均价/已记费与凭件逐项相符",
+      "met": true
+    },
+    {
+      "id": "C3",
+      "condition": "采纳报价通过准用性核对且与未平量等量",
+      "met": true
+    },
+    {
+      "id": "C4",
+      "condition": "平仓在统一截止 2026-12-06T18:00:00Z 之前完成",
+      "met": true
+    },
+    {
+      "id": "C5",
+      "condition": "结平后最终仓位为 0",
+      "met": true
+    },
+    {
+      "id": "C6",
+      "condition": "补平零新费、旧两段费用未重收",
+      "met": true
+    },
+    {
+      "id": "C7",
+      "condition": "成交号唯一、同张凭件无法二次登账",
+      "met": true
+    },
+    {
+      "id": "C8",
+      "condition": "未采纳报价 11 仅留痕，未进净额",
+      "met": true
+    }
+  ],
+  "all_met": true
+}

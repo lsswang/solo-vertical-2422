@@ -135,7 +135,7 @@ S3 更正链：v1 证 + T1(k=2) → `APPROVE_HANDOVER g=2`；BC 订正为平 →
 - [x] cli_verify_s3_v1 exit0 
 - [x] cli decide R2 exit0/2 
 - [x] CLI 全新进程离线结论与演示内全证结论一致 — cli g=-18 verdict=RETAIN_INCUMBENT
-- [x] 全部凭单签封校验 — envelopes=27 bad=0
+- [x] 全部凭单签封校验 — envelopes=31 bad=0
 
 全部 37 项断言通过。复演命令：
 

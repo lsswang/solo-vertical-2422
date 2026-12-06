@@ -618,8 +618,17 @@ def main() -> int:
     cli_proof = run_cli_offline_proof()
     dump_obj(cli_proof, "reports", "cli_offline_proof.json")
 
-    # Seal integrity sweep over every written envelope-shaped artifact.
+    # Seal integrity sweep over every written envelope-shaped artifact.  Every
+    # *.key under keys/ contributes its own seal, so sub-system vouchers (e.g.
+    # the closeout referee/clearing seals) are verified against their own seal id.
+    from .signing import load_seal_key
+
     seal_map = {"desk-main": DESK_SEAL, "committee-main": COMMITTEE_SEAL}
+    for key_file in sorted(os.listdir(KEYS)):
+        if not key_file.endswith(".key"):
+            continue
+        seal = load_seal_key(os.path.join(KEYS, key_file))
+        seal_map.setdefault(seal.seal_id, seal)
     sweep = []
     for root, _dirs, files in os.walk(OUT):
         for fn in files:

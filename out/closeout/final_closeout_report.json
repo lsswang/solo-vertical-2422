@@ -1,0 +1,32 @@
+{
+  "season_id": "S-FINAL-CLOSE",
+  "deadline": "2026-12-06T18:00:00Z",
+  "booked_route": {
+    "approach": "按封存盘口恢复原末段（教学双方同意）",
+    "quote_id": "Q-ARCHIVED-9",
+    "close_price": "9",
+    "buy_price_of_disputed_position": "10",
+    "qty": "1000",
+    "net_pnl_after_fees": "-1011.0000",
+    "evidence_used": "最后一场能核对的旧模拟品价格；封存盘口经教学双方同意可恢复原末段",
+    "voucher": "PV-M_FINAL-ALPHA-ARCHIVED9.json",
+    "fill_id": "FILL-CLOSE-M_FINAL-alpha-Q-ARCHIVED-9"
+  },
+  "not_booked_route": {
+    "approach": "独立合成盘等量试结",
+    "quote_id": "Q-SYNTH-11",
+    "close_price": "11",
+    "hypothetical_net_pnl_after_fees": "989.0000",
+    "treatment": "准用可查、平行演算留痕，未采纳故不进净额"
+  },
+  "tie_match": {
+    "match_id": "M_TIED",
+    "treatment": "确实打平，只出同分回执，未再平仓"
+  },
+  "idle_fixture": {
+    "fixture_id": "F_IDLE",
+    "treatment": "未开赛，无仓位、无凭件"
+  },
+  "checks_passed": 27,
+  "checks_total": 27
+}

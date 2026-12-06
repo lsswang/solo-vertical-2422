@@ -184,7 +184,7 @@
     {
       "check": "全部凭单签封校验",
       "ok": true,
-      "detail": "envelopes=27 bad=0"
+      "detail": "envelopes=31 bad=0"
     }
   ],
   "artifacts": {
@@ -222,7 +222,7 @@
     "cli_r2_decision": "out/decisions/DEC-CLI-S20-R2-DING-OFFLINE.json"
   },
   "seal_sweep": {
-    "total": 27,
+    "total": 31,
     "bad": []
   },
   "cli_proof": {

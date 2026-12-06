@@ -1,0 +1,70 @@
+[
+  {
+    "team": "alpha",
+    "open_qty": "1000",
+    "avg_cost": "10",
+    "booked_fees": "11.0000",
+    "fill_count": 3,
+    "fill_sources": [
+      {
+        "seq": 1,
+        "segment": "s1",
+        "side": "BUY",
+        "qty": "1000",
+        "price": "10",
+        "source": "真实成交规格（费用表按费率逐笔算）"
+      },
+      {
+        "seq": 3,
+        "segment": "s2",
+        "side": "SELL",
+        "qty": "600",
+        "price": "10",
+        "source": "真实成交规格（费用表按费率逐笔算）"
+      },
+      {
+        "seq": 4,
+        "segment": "s2",
+        "side": "BUY",
+        "qty": "600",
+        "price": "10",
+        "source": "真实成交规格（费用表按费率逐笔算）"
+      }
+    ],
+    "is_open": true
+  },
+  {
+    "team": "beta",
+    "open_qty": "1000",
+    "avg_cost": "9",
+    "booked_fees": "8.1000",
+    "fill_count": 3,
+    "fill_sources": [
+      {
+        "seq": 2,
+        "segment": "s1",
+        "side": "BUY",
+        "qty": "1000",
+        "price": "9",
+        "source": "真实成交规格（费用表按费率逐笔算）"
+      },
+      {
+        "seq": 5,
+        "segment": "s2",
+        "side": "SELL",
+        "qty": "400",
+        "price": "9",
+        "source": "真实成交规格（费用表按费率逐笔算）"
+      },
+      {
+        "seq": 6,
+        "segment": "s2",
+        "side": "BUY",
+        "qty": "400",
+        "price": "9",
+        "source": "真实成交规格（费用表按费率逐笔算）"
+      }
+    ],
+    "is_open": true
+  }
+]

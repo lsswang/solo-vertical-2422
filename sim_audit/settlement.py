@@ -144,7 +144,11 @@ def settle_team_match(team_id: str, team_fills: list[dict[str, Any]], spec: dict
     """Authoritative whole-match settlement for one strategy."""
     fee_rate = spec.get("fee_rate", "0.0005")
     fixed_fee = spec.get("fixed_fee", "0")
-    end_price = dec(spec["end_price"])
+    # A missing/unreadable contractual terminal price means the residual position
+    # cannot be auto-closed by the engine: it stays open for the closeout process
+    # (the match is then inconclusive via its missing segments).
+    terminal_allowed = spec.get("end_price") not in (None, "")
+    end_price = dec(spec["end_price"]) if terminal_allowed else None
 
     ledger = Ledger(initial_cash=CAPITAL_BASE)
     paper_fee_total = D(0)
@@ -163,7 +167,11 @@ def settle_team_match(team_id: str, team_fills: list[dict[str, Any]], spec: dict
 
     open_qty = ledger.qty
     open_avg = ledger.avg_cost
-    terminal_event = ledger.settle_open_at(end_price, label="match_terminal_close_at_agreed_end_price")
+    if terminal_allowed:
+        terminal_event = ledger.settle_open_at(
+            end_price, label="match_terminal_close_at_agreed_end_price")
+    else:
+        terminal_event = None
     net_pnl = ledger.cash - CAPITAL_BASE
     return {
         "team": team_id,
@@ -172,7 +180,7 @@ def settle_team_match(team_id: str, team_fills: list[dict[str, Any]], spec: dict
         "paper_fees": format(paper_fee_total, "f"),
         "open_qty_before_terminal_close": format(open_qty, "f"),
         "open_avg_cost": format(open_avg, "f"),
-        "terminal_price": format(end_price, "f"),
+        "terminal_price": None if not terminal_allowed else format(end_price, "f"),
         "terminal_close_event": terminal_event,
         "realized_trading_pnl": format(ledger.realized_pnl, "f"),
         "total_fees": format(ledger.fees, "f"),
@@ -319,7 +327,8 @@ def settle_match(spec: dict[str, Any]) -> dict[str, Any]:
         "registered_at": spec.get("registered_at"),
         "settled_at": spec.get("settled_at"),
         "fee_rate": str(spec.get("fee_rate", "0.0005")),
-        "end_price": format(dec(spec["end_price"]), "f"),
+        "end_price": None if spec.get("end_price") in (None, "")
+        else format(dec(spec["end_price"]), "f"),
         "required_segments": required,
         "missing_segments": missing_segments,
         "data_errors": data_errors,

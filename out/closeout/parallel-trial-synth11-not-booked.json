@@ -1,0 +1,34 @@
+{
+  "status": "PARALLEL_TRIAL_NOT_BOOKED",
+  "reason": "封存盘口 9 已采纳落账；11 准用可查但未采纳，按规则不进净额",
+  "receipt": {
+    "receipt_kind": "close_receipt",
+    "account_id": "TRIAL-ALPHA-SYNTH11",
+    "team": "alpha",
+    "instrument": "SIM-FIN",
+    "fill_id": "TRIAL-FILL-SYNTH11",
+    "source_quote_id": "Q-SYNTH-11",
+    "close_label": "parallel_trial_close_not_booked",
+    "evidence": "规则允许在独立合成盘做等量试结；眼下能成交的价格",
+    "side": "SELL",
+    "qty": "1000",
+    "price": "11",
+    "fee": "0",
+    "realized_on_close": "1000",
+    "open_qty_before_close": "1000",
+    "open_avg_cost": "10",
+    "final_qty": "0",
+    "booked_fees_unchanged": "11.0000"
+  },
+  "hypothetical_pnl": {
+    "account_id": "TRIAL-ALPHA-SYNTH11",
+    "team": "alpha",
+    "realized_trading_pnl": "1000",
+    "total_fees": "11.0000",
+    "net_pnl_after_fees": "989.0000",
+    "net_return_on_capital": "0.000989",
+    "final_qty": "0"
+  },
+  "booked_account_id": "ACC-M_FINAL-alpha",
+  "booked_net_pnl_after_fees": "-1011.0000"
+}
